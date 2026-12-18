@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Yeni şagird əlavə et";
+}
+
+<div class="container mt-4">
+    <h2>Yeni şagird əlavə et</h2>
+
+    <form asp-controller="Panel" asp-action="YeniSagird" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Şagird nömrəsi</label>
+            <input type="number" name="Nomresi" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ad</label>
+            <input type="text" name="Adi" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Soyad</label>
+            <input type="text" name="Soyadi" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sinif</label>
+            <input type="number" name="Sinif" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Yadda saxla</button>
+
+        <a asp-controller="Panel" asp-action="Sagirdler" class="btn btn-secondary">Geri</a>
+    </form>
+</div>

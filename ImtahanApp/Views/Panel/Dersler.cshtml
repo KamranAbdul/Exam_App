@@ -1,0 +1,61 @@
+﻿@model List<ImtahanApp.Models.Ders>
+
+@{
+    ViewData["Title"] = "Dərslər";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Dərslər siyahısı</h2>
+
+        <a href="/Panel/YeniDers" class="btn btn-success">
+            + Yeni dərs əlavə et
+        </a>
+    </div>
+    <hr />
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Dərs kodu</th>
+                <th>Dərs adı</th>
+                <th>Sinif</th>
+                <th>Müəllim adı</th>
+                <th>Müəllim soyadı</th>
+                <th>Əməliyyatlar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ders in Model)
+            {
+                <tr>
+                    <td>@ders.DersKodu</td>
+                    <td>@ders.DersAdi</td>
+                    <td>@ders.Sinif</td>
+                    <td>@ders.MuellimAdi</td>
+                    <td>@ders.MuellimSoyadi</td>
+                    <td>
+                        <a href="/Panel/EditDers/@ders.DersKodu"
+                           class="btn btn-warning btn-sm">
+                            Redaktə et
+                        </a>
+
+                        <form method="post"
+                              action="/Panel/DeleteDers/@ders.DersKodu"
+                              style="display:inline;"
+                              onsubmit="return confirm('Bu dərsi silmək istədiyinizə əminsiniz?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Sil
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Dashboard/Index" class="btn btn-secondary">Geri qayıt</a>
+</div>

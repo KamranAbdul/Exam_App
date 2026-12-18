@@ -1,0 +1,6 @@
+@ImtahanApp_HostAddress = http://localhost:5030
+
+GET {{ImtahanApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

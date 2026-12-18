@@ -1,0 +1,53 @@
+﻿@model ImtahanApp.Models.Ders
+
+@{
+    ViewData["Title"] = "Dərsi redaktə et";
+}
+
+<div class="container mt-5">
+    <h2>Dərsi redaktə et</h2>
+    <hr />
+
+    <form method="post" action="/Panel/EditDers/@Model.DersKodu">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Dərs kodu</label>
+            <input asp-for="DersKodu" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dərs adı</label>
+            <input asp-for="DersAdi" class="form-control"
+                   maxlength="30" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sinif</label>
+            <input asp-for="Sinif" type="number"
+                   class="form-control" min="1" max="12" required />
+            <span asp-validation-for="Sinif"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Müəllim adı</label>
+            <input asp-for="MuellimAdi" class="form-control"
+                   maxlength="20" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Müəllim soyadı</label>
+            <input asp-for="MuellimSoyadi" class="form-control"
+                   maxlength="20" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Dəyişiklikləri yadda saxla
+        </button>
+
+        <a href="/Panel/Dersler" class="btn btn-secondary">
+            Geri qayıt
+        </a>
+    </form>
+</div>

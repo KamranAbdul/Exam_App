@@ -1,0 +1,36 @@
+﻿@model ImtahanApp.Models.Sagird
+
+@{
+    ViewData["Title"] = "Şagirdi redaktə et";
+}
+
+<div class="container mt-4">
+    <h2>Şagird məlumatlarını redaktə et</h2>
+
+    <form asp-controller="Panel" asp-action="SagirdRedakte" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Şagird nömrəsi</label>
+            <input asp-for="Nomresi" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ad</label>
+            <input asp-for="Adi" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Soyad</label>
+            <input asp-for="Soyadi" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sinif</label>
+            <input asp-for="Sinif" type="number" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Yadda saxla</button>
+
+        <a asp-controller="Panel" asp-action="Sagirdler" class="btn btn-secondary">Geri</a>
+    </form>
+</div>

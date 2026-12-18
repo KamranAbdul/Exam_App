@@ -1,0 +1,57 @@
+﻿@model ImtahanApp.Models.Imtahan
+
+@{
+    ViewData["Title"] = "İmtahanı redaktə et";
+}
+
+<div class="container mt-4">
+    <h2>İmtahanı redaktə et</h2>
+    <hr />
+
+    <form asp-controller="Panel" asp-action="ImtahanRedakte" method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <input type="hidden" asp-for="DersKodu" />
+        <input type="hidden" asp-for="SagirdNomresi" />
+        <input type="hidden" name="ImtahanTarixi"
+               value="@Model.ImtahanTarixi.ToString("yyyy-MM-dd")" />
+
+        <div class="mb-3">
+            <label class="form-label">Dərs kodu</label>
+            <input value="@Model.DersKodu" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Şagird nömrəsi</label>
+            <input value="@Model.SagirdNomresi" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">İmtahan tarixi</label>
+            <input value="@Model.ImtahanTarixi.ToString("dd.MM.yyyy")"
+                   class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Qiymət</label>
+            <input asp-for="Qiymeti"
+                   type="number"
+                   min="0"
+                   max="255"
+                   class="form-control"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Yadda saxla
+        </button>
+
+        <a asp-controller="Panel"
+           asp-action="Imtahanlar"
+           class="btn btn-secondary">
+            Geri
+        </a>
+
+    </form>
+</div>

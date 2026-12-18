@@ -1,0 +1,64 @@
+﻿@model List<ImtahanApp.Models.Sagird>
+
+@{
+    ViewData["Title"] = "Şagirdlər";
+}
+
+<div class="container mt-5">
+    <h2>Şagirdlər siyahısı</h2>
+    <hr />
+
+    <a asp-controller="Panel"
+       asp-action="YeniSagird"
+       class="btn btn-success mb-3">
+        + Yeni şagird əlavə et
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Şagird nömrəsi</th>
+                <th>Adı</th>
+                <th>Soyadı</th>
+                <th>Sinif</th>
+                <th>Əməliyyatlar</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var sagird in Model)
+            {
+                <tr>
+                    <td>@sagird.Nomresi</td>
+                    <td>@sagird.Adi</td>
+                    <td>@sagird.Soyadi</td>
+                    <td>@sagird.Sinif</td>
+                    <td>
+                        <a asp-controller="Panel"
+                           asp-action="SagirdRedakte"
+                           asp-route-id="@sagird.Nomresi"
+                           class="btn btn-warning btn-sm">
+                            Redaktə et
+                        </a>
+                        <form asp-controller="Panel"
+                              asp-action="SagirdSil"
+                              asp-route-id="@sagird.Nomresi"
+                              method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('Bu şagirdi silmək istədiyinizə əminsiniz?');">
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Sil
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Dashboard/Index" class="btn btn-secondary">
+        Geri qayıt
+    </a>
+</div>

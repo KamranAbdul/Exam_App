@@ -1,0 +1,54 @@
+﻿@model ImtahanApp.Models.Imtahan
+
+@{
+    ViewData["Title"] = "İmtahanı sil";
+}
+
+<div class="container mt-4">
+    <h2>İmtahanı sil</h2>
+    <hr />
+
+    <div class="alert alert-danger">
+        Bu imtahanı silmək istədiyinizə əminsiniz?
+    </div>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Dərs kodu</th>
+            <td>@Model.DersKodu</td>
+        </tr>
+        <tr>
+            <th>Dərsin adı</th>
+            <td>@Model.Ders?.DersAdi</td>
+        </tr>
+        <tr>
+            <th>Şagird</th>
+            <td>@Model.Sagird?.Adi @Model.Sagird?.Soyadi</td>
+        </tr>
+        <tr>
+            <th>İmtahan tarixi</th>
+            <td>@Model.ImtahanTarixi.ToString("dd.MM.yyyy")</td>
+        </tr>
+        <tr>
+            <th>Qiymət</th>
+            <td>@Model.Qiymeti</td>
+        </tr>
+    </table>
+
+    <form asp-controller="Panel" asp-action="ImtahanSilTesdiq" method="post">
+        <input type="hidden" name="dersKodu" value="@Model.DersKodu" />
+        <input type="hidden" name="sagirdNomresi" value="@Model.SagirdNomresi" />
+        <input type="hidden" name="imtahanTarixi"
+               value="@Model.ImtahanTarixi.ToString("yyyy-MM-dd")" />
+
+        <button type="submit" class="btn btn-danger">
+            Bəli, sil
+        </button>
+
+        <a asp-controller="Panel"
+           asp-action="Imtahanlar"
+           class="btn btn-secondary">
+            Xeyr, geri qayıt
+        </a>
+    </form>
+</div>

@@ -1,0 +1,70 @@
+﻿@model ImtahanApp.Models.Imtahan
+
+@{
+    ViewData["Title"] = "Yeni imtahan əlavə et";
+}
+
+<div class="container mt-4">
+    <h2>Yeni imtahan əlavə et</h2>
+    <hr />
+
+    <form asp-controller="Panel" asp-action="YeniImtahan" method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Dərs</label>
+            <select asp-for="DersKodu" class="form-select" required>
+                <option value="">Dərs seçin</option>
+                @foreach (var ders in ViewBag.Dersler)
+                {
+                    <option value="@ders.DersKodu">
+                        @ders.DersAdi (@ders.DersKodu)
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Şagird</label>
+            <select asp-for="SagirdNomresi" class="form-select" required>
+                <option value="">Şagird seçin</option>
+                @foreach (var sagird in ViewBag.Sagirdler)
+                {
+                    <option value="@sagird.Nomresi">
+                        @sagird.Adi @sagird.Soyadi - @sagird.Nomresi
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">İmtahan tarixi</label>
+            <input asp-for="ImtahanTarixi"
+                   type="date"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Qiymət</label>
+            <input asp-for="Qiymeti"
+                   type="number"
+                   min="0"
+                   max="255"
+                   class="form-control"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Yadda saxla
+        </button>
+
+        <a asp-controller="Panel"
+           asp-action="Imtahanlar"
+           class="btn btn-secondary">
+            Geri
+        </a>
+
+    </form>
+</div>

@@ -1,0 +1,65 @@
+﻿@model List<ImtahanApp.Models.Imtahan>
+
+@{
+    ViewData["Title"] = "İmtahanlar";
+}
+
+<div class="container mt-5">
+    <h2>İmtahanların siyahısı</h2>
+    <hr />
+    <a asp-controller="Panel"
+       asp-action="YeniImtahan"
+       class="btn btn-success mb-3">
+        + Yeni imtahan əlavə et
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Dərs kodu</th>
+                <th>Şagird nömrəsi</th>
+                <th>İmtahan tarixi</th>
+                <th>Dərsin adı</th>
+                <th>Şagirdin adı</th>
+                <th>Qiymət</th>
+                <th>Əməliyyatlar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var imtahan in Model)
+            {
+                <tr>
+                    <td>@imtahan.DersKodu</td>
+                    <td>@imtahan.SagirdNomresi</td>
+                    <td>@imtahan.ImtahanTarixi.ToString("dd.MM.yyyy")</td>
+                    <td>@imtahan.Ders?.DersAdi</td>
+                    <td>@imtahan.Sagird?.Adi @imtahan.Sagird?.Soyadi</td>
+                    <td>@imtahan.Qiymeti</td>
+                    <td>
+                        <a asp-controller="Panel"
+                           asp-action="ImtahanRedakte"
+                           asp-route-dersKodu="@imtahan.DersKodu"
+                           asp-route-sagirdNomresi="@imtahan.SagirdNomresi"
+                           asp-route-imtahanTarixi="@imtahan.ImtahanTarixi.ToString("yyyy-MM-dd")"
+                           class="btn btn-warning btn-sm">
+                            Redaktə et
+                        </a>
+                        <a asp-controller="Panel"
+                           asp-action="ImtahanSil"
+                           asp-route-dersKodu="@imtahan.DersKodu"
+                           asp-route-sagirdNomresi="@imtahan.SagirdNomresi"
+                           asp-route-imtahanTarixi="@imtahan.ImtahanTarixi.ToString("yyyy-MM-dd")"
+                           class="btn btn-danger btn-sm">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Dashboard/Index" class="btn btn-secondary">
+        Geri qayıt
+    </a>
+</div>
